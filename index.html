@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesote · Guía del Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #046BD2;
+  --blue-deep: #045CB4;
+  --blue-glow: rgba(4,107,210,0.25);
+  --blue-soft: rgba(4,107,210,0.07);
+  --blue-border: rgba(4,107,210,0.18);
+  --dark: #0D0D10;
+  --dark-2: #16161A;
+  --dark-3: #07070A;
+  --white: #FFFFFF;
+  --surface: #F7F9FB;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-mid: #475569;
+  --text-dim: #94A3B8;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.04), 0 2px 8px rgba(15,23,42,0.06);
+  --shadow-md: 0 4px 6px rgba(15,23,42,0.04), 0 10px 24px rgba(15,23,42,0.08);
+  --shadow-blue: 0 0 0 3px var(--blue-glow);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--dark-3);
+  color: var(--text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── DECK ── */
+.deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+
+/* ── SLIDES ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  overflow: hidden;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+.slide.white { background: var(--white); }
+.slide.tinted { background: var(--surface); }
+.slide.dark {
+  background: var(--dark-3);
+}
+.slide.dark-mid { background: var(--dark); }
+
+/* dark slide: subtle grey vignette for depth, zero blue */
+.slide.dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 90% 50%, rgba(255,255,255,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(255,255,255,0.02) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 52px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+.slide-header.dark-header {
+  border-bottom-color: rgba(255,255,255,0.07);
+}
+.logo img { height: 26px; display: block; }
+
+.slide-tag {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.slide-tag.light {
+  color: rgba(255,255,255,0.55);
+  background: transparent;
+  border-color: var(--blue);
+}
+
+/* ── SLIDE BODY ── */
+.slide-body {
+  flex: 1;
+  padding: 36px 52px 72px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── COVER TYPOGRAPHY ── */
+.cover-eyebrow {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+h1 .accent {
+  color: var(--white);
+}
+.cover-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.38);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+/* ── SECTION HEADINGS ── */
+.section-label {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+/* on dark slides override to grey */
+.slide.dark .section-label { color: rgba(255,255,255,0.35); }
+h2 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+h2.on-dark { color: var(--white); }
+.lead {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.lead.on-dark { color: rgba(255,255,255,0.38); }
+
+h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  transition: box-shadow .2s, border-color .2s;
+}
+.card.on-surface { background: var(--white); }
+.card.hoverable { cursor: pointer; }
+.card.hoverable:hover { box-shadow: var(--shadow-md); border-color: var(--blue-border); }
+.card-icon { font-size: 20px; margin-bottom: 10px; line-height: 1; }
+.card h3 { font-size: 13px; margin-bottom: 4px; }
+.card p { font-size: 12px; color: var(--text-dim); line-height: 1.55; }
+
+/* dark glass card */
+.glass-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 20px;
+  transition: background .2s, border-color .2s;
+}
+.glass-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.16); }
+.glass-card h3 { color: rgba(255,255,255,0.9); font-size: 13px; margin-bottom: 4px; }
+.glass-card p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.55; }
+.glass-card .card-icon { font-size: 18px; margin-bottom: 10px; }
+
+/* ── GRIDS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.wide-col { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: start; }
+
+/* ── MODULE INDEX ── */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.mod-btn {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: block;
+  transition: box-shadow .2s, border-color .2s, transform .15s;
+}
+.mod-btn:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-border);
+  transform: translateY(-2px);
+}
+.mod-btn .mi { font-size: 20px; margin-bottom: 8px; }
+.mod-btn .mn { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 12px; color: var(--text); }
+.mod-btn .md { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
+
+/* ── STEP TRACK ── */
+.steps-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  margin-bottom: 4px;
+}
+.steps-track::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: var(--border);
+}
+.step-node { text-align: center; position: relative; }
+.step-num {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800; font-size: 12px;
+  margin: 0 auto 12px;
+  position: relative;
+  box-shadow: 0 0 0 4px white, 0 0 0 5px var(--border);
+}
+.step-node h3 { font-size: 12px; margin-bottom: 3px; }
+.step-node p { font-size: 11px; color: var(--text-dim); padding: 0 4px; line-height: 1.5; }
+
+/* ── FEAT ITEMS ── */
+.feat-list { display: flex; flex-direction: column; gap: 10px; }
+.feat-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 16px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.feat-row .fi {
+  width: 28px; height: 28px;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.feat-row h3 { font-size: 12px; margin-bottom: 2px; }
+.feat-row p { font-size: 11px; color: var(--text-dim); }
+
+/* ── PILL TAGS ── */
+.pill {
+  display: inline-block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 100px;
+  vertical-align: middle; margin-left: 4px;
+}
+.pill.new { background: var(--dark); color: rgba(255,255,255,0.85); }
+.pill.blue { background: var(--blue); color: white; }
+.pill.outline { border: 1px solid var(--blue); color: var(--blue); background: transparent; }
+
+/* ── CALLOUT ── */
+.callout {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-left: 3px solid var(--blue);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+.callout p { font-size: 13px; line-height: 1.6; }
+.callout.warn { background: #fffbf0; border-color: #f0d070; border-left-color: #c47800; }
+
+/* ── STATUS ── */
+.status-list { display: flex; flex-direction: column; gap: 8px; }
+.status-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.g { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+.dot.y { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.15); }
+.dot.r { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.15); }
+
+/* ── HOW-TO STEPS ── */
+.how-list { display: flex; flex-direction: column; gap: 10px; }
+.how-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 13px; color: var(--text-mid);
+}
+.how-n {
+  width: 22px; height: 22px;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 800; font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* ── TIP CARD ── */
+.tip-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.tip-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 26px; font-weight: 900;
+  background: linear-gradient(135deg, #046BD2, #60A5FA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1; margin-bottom: 8px;
+}
+.tip-card h3 { font-size: 13px; margin-bottom: 4px; }
+.tip-card p { font-size: 12px; color: var(--text-dim); }
+
+/* ── RESOURCE LINKS ── */
+.res-link {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px; padding: 18px 20px;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.res-link:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.18); }
+.res-icon {
+  width: 42px; height: 42px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.res-link h3 { color: rgba(255,255,255,0.88); font-size: 14px; margin-bottom: 2px; }
+.res-link p { font-size: 12px; color: rgba(255,255,255,0.32); }
+
+/* ── CTA BLOCK ── */
+.cta-block {
+  margin-top: 24px;
+  padding: 22px 28px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cta-block h3 { color: white; font-size: 16px; margin-bottom: 4px; }
+.cta-block p { font-size: 13px; color: rgba(255,255,255,0.38); }
+.btn-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue);
+  color: white;
+  padding: 11px 24px;
+  border-radius: 100px;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700; font-size: 13px;
+  text-decoration: none;
+  transition: background .2s, box-shadow .2s;
+  white-space: nowrap;
+}
+.btn-cta:hover { background: var(--blue-deep); box-shadow: 0 4px 16px rgba(4,107,210,0.4); }
+
+/* ── COVER CHIPS ── */
+.cover-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.cover-chip {
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: rgba(255,255,255,0.55);
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+}
+
+/* ── MINI METRICS ── */
+.metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.metric-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.metric-box.dark-box { background: #1A1A1F; }
+.metric-box.light-box { background: var(--surface); box-shadow: var(--shadow-sm); }
+.metric-val {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 22px; font-weight: 900;
+  line-height: 1; margin-bottom: 4px;
+}
+.metric-val.blue { color: var(--white); }
+.metric-val.white { color: white; }
+.metric-val.dark { color: var(--text); }
+.metric-label { font-size: 11px; }
+.metric-label.dim { color: rgba(255,255,255,0.35); }
+.metric-label.mid { color: var(--text-dim); }
+
+/* ── INLINE STEP PANEL ── */
+.panel {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.panel-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--text-dim); margin-bottom: 14px;
+}
+
+/* ── FORMAT PILLS ── */
+.fmt-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.fmt-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px; font-weight: 600;
+  color: var(--text-mid);
+}
+
+/* ══ NAV BAR ══ */
+.nav-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 54px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 52px;
+  z-index: 200;
+  transition: background .25s, border-color .25s;
+}
+.nav-bar.on-dark {
+  background: rgba(7,7,10,0.88);
+  border-top-color: rgba(255,255,255,0.07);
+}
+
+.nav-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 7px 20px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: 0.2px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); }
+.nav-btn:disabled { opacity: 0.25; pointer-events: none; }
+.nav-btn.primary {
+  background: var(--blue); border-color: var(--blue); color: white;
+}
+.nav-btn.primary:hover {
+  background: var(--blue-deep); border-color: var(--blue-deep); color: white;
+  box-shadow: 0 4px 12px rgba(4,107,210,0.3);
+}
+
+.nav-bar.on-dark .nav-btn { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
+.nav-bar.on-dark .nav-btn:hover { border-color: var(--blue); color: white; }
+
+/* ── DOTS ── */
+.dots-row { display: flex; gap: 5px; align-items: center; }
+.dot-nav {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all .2s;
+  cursor: pointer;
+}
+.dot-nav.active { background: var(--blue); width: 18px; border-radius: 3px; }
+.nav-bar.on-dark .dot-nav { background: rgba(255,255,255,0.15); }
+.nav-bar.on-dark .dot-nav.active { background: var(--blue); }
+
+.slide-counter {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-dim);
+  min-width: 36px; text-align: center;
+}
+.nav-bar.on-dark .slide-counter { color: rgba(255,255,255,0.2); }
+
+/* use-when pill variant for dark */
+.pill.on-dark { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size:9px; }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- ══ SLIDE 01: PORTADA ══ -->
+<div class="slide dark active" id="s1">
+  <div class="slide-header dark-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Light@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag light">Guía del Cliente · 2026</span>
+  </div>
+  <div class="slide-body" style="justify-content:center;">
+    <div class="cover-eyebrow">El centro de operaciones financiero de tu empresa</div>
+    <h1>Tu guía para<br>dominar<br><span class="accent">Tesote.</span></h1>
+    <p class="cover-sub">Todo lo que necesitas para configurar, navegar y aprovechar al máximo tu plataforma de tesorería.</p>
+    <div class="cover-chips">
+      <span class="cover-chip">8 módulos</span>
+      <span class="cover-chip">Paso a paso</span>
+      <span class="cover-chip">LATAM · 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 02: ÍNDICE ══ -->
+<div class="slide white" id="s2">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">Contenido</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Mapa de la guía</div>
+    <h2>¿Qué encontrarás aquí?</h2>
+    <p class="lead" style="margin-bottom:22px;">Haz clic en cualquier módulo para ir directo a él.</p>
+    <div class="mod-grid">
+      <a class="mod-btn" onclick="goTo(3)"><div class="mi">⚙</div><div class="mn">Primeros Pasos</div><div class="md">Workspace y setup</div></a>
+      <a class="mod-btn" onclick="goTo(4)"><div class="mi">🏦</div><div class="mn">Conexiones Bancarias</div><div class="md">Conecta tus bancos</div></a>
+      <a class="mod-btn" onclick="goTo(5)"><div class="mi">📊</div><div class="mn">Tablero</div><div class="md">Resumen operativo</div></a>
+      <a class="mod-btn" onclick="goTo(6)"><div class="mi">💳</div><div class="mn">Cuentas</div><div class="md">Disponibilidad y saldos</div></a>
+      <a class="mod-btn" onclick="goTo(7)"><div class="mi">↕</div><div class="mn">Transacciones</div><div class="md">Movimientos y clasificación</div></a>
+      <a class="mod-btn" onclick="goTo(8)"><div class="mi">📋</div><div class="mn">Reportes</div><div class="md">Descarga e historial</div></a>
+      <a class="mod-btn" onclick="goTo(9)"><div class="mi">📝</div><div class="mn">Cuentas Manuales</div><div class="md">Activos sin conexión</div></a>
+      <a class="mod-btn" onclick="goTo(10)"><div class="mi">🔐</div><div class="mn">Configuración</div><div class="md">Equipos y permisos</div></a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 03: PRIMEROS PASOS ══ -->
+<div class="slide white" id="s3">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">⚙ Módulo 01</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Setup inicial</div>
+    <h2>Primeros Pasos: configura tu Workspace</h2>
+    <p class="lead">Sigue estos 4 pasos en orden. Cada uno habilita el siguiente.</p>
+    <div class="steps-track">
+      <div class="step-node"><div class="step-num">1</div><h3>Crea el workspace</h3><p>Nombre de tu organización y datos básicos</p></div>
+      <div class="step-node"><div class="step-num">2</div><h3>Configura compañías</h3><p>Una por cada entidad que manejes</p></div>
+      <div class="step-node"><div class="step-num">3</div><h3>Invita tu equipo</h3><p>Usuarios con roles y permisos definidos</p></div>
+      <div class="step-node"><div class="step-num">4</div><h3>Conecta tus bancos</h3><p>Sincronización en tiempo real</p></div>
+    </div>
+    <div class="callout" style="margin-top:24px;">
+      <p><strong style="color:var(--blue);">Tip de onboarding:</strong> Configura compañías y permisos <em>antes</em> de invitar usuarios. Cada persona entra al entorno correcto desde el primer día, sin necesidad de reasignaciones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 04: CONEXIONES BANCARIAS ══ -->
+<div class="slide tinted" id="s4">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">🏦 Módulo 02</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Banco conectado</div>
+    <h2>Conexiones Bancarias</h2>
+    <p class="lead">Conecta tus bancos una sola vez. Tesote sincroniza movimientos y saldos automáticamente.</p>
+    <div class="two-col">
+      <div class="feat-list">
+        <div class="feat-row"><div class="fi">🔗</div><div><h3>Conexión directa y segura</h3><p>Ingresa credenciales una vez. Más de 20 bancos disponibles en LATAM.</p></div></div>
+        <div class="feat-row"><div class="fi">⏱</div><div><h3>Sincronizaciones Programadas <span class="pill new">NUEVO</span></h3><p>Controla cuándo y con qué frecuencia se actualiza cada conexión.</p></div></div>
+        <div class="feat-row"><div class="fi">👁</div><div><h3>Usuario de consulta</h3><p>Crea credenciales exclusivas para Tesote. Acceso de solo lectura desde el banco.</p></div></div>
+        <div class="feat-row"><div class="fi">✏</div><div><h3>Apodos de conexión</h3><p>Nombra tus conexiones para identificarlas al instante desde cualquier vista.</p></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel">
+          <div class="panel-title">Cómo conectar</div>
+          <div class="how-list">
+            <div class="how-step"><div class="how-n">1</div><span>Ve a Conexiones Bancarias y haz clic en "Agregar conexión"</span></div>
+            <div class="how-step"><div class="how-n">2</div><span>Selecciona tu banco de la lista disponible</span></div>
+            <div class="how-step"><div class="how-n">3</div><span>Ingresa tus credenciales o coordenadas de seguridad</span></div>
+            <div class="how-step"><div class="how-n">4</div><span>Tesote verifica y realiza la primera sincronización</span></div>
+          </div>
+        </div>
+        <div class="callout warn">
+          <p style="font-size:12px;"><strong style="color:#c47800;">Importante:</strong> Si cambias tu contraseña en el banco, actualízala también en Tesote para no perder la sincronización.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 05: TABLERO ══ -->
+<div class="slide white" id="s5">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">📊 Módulo 03</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Posición de caja</div>
+    <h2>Tablero: tu resumen operativo</h2>
+    <p class="lead">La primera pantalla al abrir Tesote. Una fotografía instantánea de tu posición financiera.</p>
+    <div class="two-col">
+      <div class="feat-list">
+        <div class="feat-row"><div class="fi">💰</div><div><h3>Saldo total consolidado</h3><p>Suma de todas tus cuentas en tiempo real, en una sola cifra.</p></div></div>
+        <div class="feat-row"><div class="fi">📑</div><div><h3>Saldo por banco y cuenta</h3><p>Vista desglosada de cada cuenta individualmente.</p></div></div>
+        <div class="feat-row"><div class="fi">↕</div><div><h3>Movimientos recientes</h3><p>Últimas entradas y salidas del día o semana.</p></div></div>
+        <div class="feat-row"><div class="fi">🔔</div><div><h3>Estado de sincronizaciones</h3><p>Alertas sobre conexiones que requieren atención.</p></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="font-family:'Inter Tight',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:12px;">Indicadores de estado</div>
+          <div class="status-list">
+            <div class="status-row"><div class="dot g"></div><div style="font-size:12px;"><strong>Verde:</strong> Conexión activa y sincronizada</div></div>
+            <div class="status-row"><div class="dot y"></div><div style="font-size:12px;"><strong>Amarillo:</strong> Sincronización pendiente o requiere acción</div></div>
+            <div class="status-row"><div class="dot r"></div><div style="font-size:12px;"><strong>Rojo:</strong> Conexión caída. Actualiza credenciales</div></div>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box light-box"><div class="metric-val dark">$1.2M</div><div class="metric-label mid">Saldo total</div></div>
+          <div class="metric-box dark-box"><div class="metric-val blue">12</div><div class="metric-label dim">Cuentas activas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 06: CUENTAS ══ -->
+<div class="slide dark" id="s6">
+  <div class="slide-header dark-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Light@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag light">💳 Módulo 04</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Disponibilidad</div>
+    <h2 class="on-dark">Cuentas: disponibilidad bancaria</h2>
+    <p class="lead on-dark">Consulta el saldo disponible en cada cuenta y visualiza la evolución de tu posición financiera.</p>
+    <div class="g3">
+      <div class="glass-card"><div class="card-icon">💰</div><h3>Saldo disponible en tiempo real</h3><p>Diferencia entre saldo contable y disponible. Siempre actualizado con la última sincronización.</p></div>
+      <div class="glass-card"><div class="card-icon">📈</div><h3>Historial de saldos <span class="pill on-dark">NUEVO</span></h3><p>Gráfico interactivo con la evolución de tus saldos. Filtra por cuenta, período o moneda.</p></div>
+      <div class="glass-card"><div class="card-icon">✏</div><h3>Apodos de cuentas</h3><p>Nombres personalizados para identificar cuentas al instante, sin cambiar el nombre oficial del banco.</p></div>
+    </div>
+    <div style="margin-top:18px;padding:18px 22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;display:flex;align-items:center;gap:16px;">
+      <div style="font-size:28px;flex-shrink:0;">💡</div>
+      <div>
+        <div style="font-family:'Inter Tight',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,0.85);margin-bottom:4px;">Cómo actualizar manualmente</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.38);">Selecciona la cuenta → haz clic en "Sincronizar" → Tesote solicita los datos más recientes al banco. El proceso toma entre segundos y 2 minutos según la institución.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 07: TRANSACCIONES ══ -->
+<div class="slide white" id="s7">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">↕ Módulo 05</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Movimientos bancarios</div>
+    <h2>Transacciones</h2>
+    <p class="lead">El módulo más completo. Consulta, clasifica y colabora sobre cada movimiento bancario.</p>
+    <div class="g4">
+      <div class="card"><div class="card-icon">🔍</div><h3>Consulta y filtros</h3><p>Busca por fecha, monto, banco, cuenta, categoría o contraparte. Filtros combinables.</p></div>
+      <div class="card"><div class="card-icon">🏷</div><h3>Categorías</h3><p>Clasifica movimientos con tu estructura, alineada a tu plan de cuentas contable.</p></div>
+      <div class="card"><div class="card-icon">👤</div><h3>Contrapartes</h3><p>Identifica origen o destino de cada pago: proveedor, cliente o entidad bancaria.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>Reglas automáticas</h3><p>Define criterios y Tesote clasifica automáticamente los movimientos que los cumplan.</p></div>
+    </div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="callout"><p style="font-size:12px;"><strong style="color:var(--blue);">Notas internas:</strong> Agrega contexto a cualquier transacción. Visible para todo el equipo y útil en auditorías.</p></div>
+      <div class="callout"><p style="font-size:12px;"><strong style="color:var(--blue);">Comentarios y menciones <span class="pill new">NUEVO</span>:</strong> Usa @menciones para notificar a compañeros sobre una transacción en tiempo real.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 08: REPORTES ══ -->
+<div class="slide tinted" id="s8">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">📋 Módulo 06</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Informes financieros</div>
+    <h2>Reportes</h2>
+    <p class="lead">Genera, descarga y envía reportes financieros sin salir de Tesote.</p>
+    <div class="two-col">
+      <div class="g2" style="align-content:start;">
+        <div class="card"><div class="card-icon">📥</div><h3>Historial de reportes</h3><p>Accede a todos los reportes generados. Descarga en Excel, PDF o CSV.</p></div>
+        <div class="card"><div class="card-icon">⚙</div><h3>Configuración</h3><p>Personaliza fechas, cuentas incluidas, formato y nivel de detalle.</p></div>
+        <div class="card" style="grid-column:span 2;"><div class="card-icon">📤</div><h3>Envío de Comprobantes <span class="pill new">NUEVO</span></h3><p>Envía comprobantes de pago a tus contrapartes directo desde Tesote, sin acceder al banco manualmente.</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="panel">
+          <div class="panel-title">Cómo generar un reporte</div>
+          <div class="how-list">
+            <div class="how-step"><div class="how-n">1</div><span>Ve al módulo Reportes en el menú lateral</span></div>
+            <div class="how-step"><div class="how-n">2</div><span>Elige el tipo de reporte y configura los parámetros</span></div>
+            <div class="how-step"><div class="how-n">3</div><span>Descarga el archivo o envíalo por correo</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Formatos disponibles</div>
+          <div class="fmt-row">
+            <span class="fmt-pill">Excel</span>
+            <span class="fmt-pill">PDF</span>
+            <span class="fmt-pill">CSV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 09: CUENTAS MANUALES ══ -->
+<div class="slide white" id="s9">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">📝 Módulo 07</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Sin conexión bancaria</div>
+    <h2>Cuentas Manuales</h2>
+    <p class="lead">Incorpora activos sin banca en línea: caja chica, cuentas en el exterior, activos de inversión.</p>
+    <div class="two-col">
+      <div class="feat-list">
+        <div class="feat-row"><div class="fi">➕</div><div><h3>Crear cuenta manual</h3><p>Nombre, moneda y descripción personalizados. Aparece en el Tablero junto a tus cuentas conectadas.</p></div></div>
+        <div class="feat-row"><div class="fi">📥</div><div><h3>Importar movimientos desde CSV</h3><p>Sube historial de transacciones con mapeo de columnas flexible y validación automática de datos.</p></div></div>
+      </div>
+      <div>
+        <div style="font-family:'Inter Tight',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);margin-bottom:12px;">Cuándo usarla</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="card" style="padding:12px 16px;"><span style="font-size:13px;"><strong>Caja chica</strong> <span style="color:var(--text-mid);font-size:12px;">· Ingresos y salidas de efectivo diarias</span></span></div>
+          <div class="card" style="padding:12px 16px;"><span style="font-size:13px;"><strong>Bancos del exterior</strong> <span style="color:var(--text-mid);font-size:12px;">· Cuentas internacionales no integradas</span></span></div>
+          <div class="card" style="padding:12px 16px;"><span style="font-size:13px;"><strong>Activos de inversión</strong> <span style="color:var(--text-mid);font-size:12px;">· Bonos, pagarés, activos fuera del sistema bancario</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 10: CONFIGURACIÓN ══ -->
+<div class="slide dark" id="s10">
+  <div class="slide-header dark-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Light@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag light">🔐 Módulo 08</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Workspace admin</div>
+    <h2 class="on-dark">Configuración</h2>
+    <p class="lead on-dark">Gestiona compañías, equipos, permisos y usuarios desde un panel centralizado.</p>
+    <div class="g4">
+      <div class="glass-card"><div class="card-icon">🏢</div><h3>Compañías</h3><p>Una por entidad jurídica. Toda la info de Tesote se filtra por compañía.</p></div>
+      <div class="glass-card"><div class="card-icon">👥</div><h3>Equipos</h3><p>Organiza por función: Tesorería, Contabilidad, Dirección. Accesos grupales.</p></div>
+      <div class="glass-card"><div class="card-icon">🔒</div><h3>Permisos</h3><p>Lectura vs. escritura por módulo y compañía. Granular y auditado.</p></div>
+      <div class="glass-card"><div class="card-icon">👤</div><h3>Usuarios</h3><p>Invita por correo, asigna rol (Admin, Editor, Lector) y gestiona actividad.</p></div>
+    </div>
+    <div style="margin-top:18px;padding:16px 20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;">
+      <p style="font-size:13px;color:rgba(255,255,255,0.5);">Roles sugeridos: <strong style="color:rgba(255,255,255,0.8);">Admin</strong> para tesorería · <strong style="color:rgba(255,255,255,0.8);">Editor</strong> para contabilidad · <strong style="color:rgba(255,255,255,0.8);">Lector</strong> para dirección</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 11: TIPS ══ -->
+<div class="slide tinted" id="s11">
+  <div class="slide-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Dark@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag">Buenas prácticas</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label">Tips del equipo Tesote</div>
+    <h2>Aprovecha Tesote al máximo</h2>
+    <p class="lead">Las prácticas que hacen la diferencia en el día a día.</p>
+    <div class="g3">
+      <div class="tip-card"><div class="tip-num">01</div><h3>Crea un usuario bancario de consulta</h3><p>Credenciales exclusivas para Tesote. Más seguro y evita bloqueos si alguien más cambia la contraseña.</p></div>
+      <div class="tip-card"><div class="tip-num">02</div><h3>Configura reglas desde el inicio</h3><p>Identifica movimientos recurrentes (nómina, proveedores fijos) y automatiza su clasificación.</p></div>
+      <div class="tip-card"><div class="tip-num">03</div><h3>Usa apodos descriptivos</h3><p>Varios cuentas en el mismo banco: "Mercantil Operaciones" y "Mercantil Nómina" son mejor que solo el número.</p></div>
+      <div class="tip-card"><div class="tip-num">04</div><h3>Programa sincronizaciones</h3><p>Configúralas antes de tu horario de trabajo. Tu equipo siempre trabaja con datos frescos.</p></div>
+      <div class="tip-card"><div class="tip-num">05</div><h3>Deja contexto con comentarios</h3><p>Al clasificar un movimiento inusual, agrega un comentario. Tu equipo y tus auditores lo agradecerán.</p></div>
+      <div class="tip-card"><div class="tip-num">06</div><h3>Alinea categorías con contabilidad</h3><p>Usa los mismos nombres de tu plan de cuentas contable. La conciliación con el ERP será mucho más fluida.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 12: SOPORTE ══ -->
+<div class="slide dark" id="s12">
+  <div class="slide-header dark-header">
+    <div class="logo"><img src="https://tesote.com/wp-content/uploads/2025/03/Tesote-Brand-Mark-Light@2x-scaled.png" alt="Tesote"></div>
+    <span class="slide-tag light">Soporte</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-label" style="color:rgba(255,255,255,0.35);">Recursos disponibles</div>
+    <h2 class="on-dark">Recursos y soporte</h2>
+    <p class="lead on-dark" style="margin-bottom:26px;">Tienes dudas sobre alguna funcionalidad? El equipo de Tesote está disponible para acompañarte.</p>
+    <div class="g3">
+      <a href="https://intercom.help/tesote/es/" target="_blank" class="res-link"><div class="res-icon">📚</div><div><h3>Centro de Ayuda</h3><p>Artículos detallados y tutoriales por módulo</p></div></a>
+      <a href="https://intercom.help/tesote/es/collections/18852276-capsulas-tesote" target="_blank" class="res-link"><div class="res-icon">⚡</div><div><h3>Cápsulas Tesote</h3><p>Respuestas rápidas a dudas específicas</p></div></a>
+      <a href="https://intercom.help/tesote/es/collections/19622596-novedades-de-producto" target="_blank" class="res-link"><div class="res-icon">🚀</div><div><h3>Novedades de Producto</h3><p>Últimas funcionalidades lanzadas</p></div></a>
+    </div>
+    <div class="cta-block">
+      <div><h3>¿Necesitas ayuda personalizada?</h3><p>El equipo de Tesote está disponible para acompañarte.</p></div>
+      <a href="mailto:keyla.hernandez@tesote.com" class="btn-cta">Habla con un experto →</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- ══ NAV BAR ══ -->
+<div class="nav-bar" id="navBar">
+  <button class="nav-btn" id="btnPrev" onclick="prev()" disabled>← Anterior</button>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="dots-row" id="dots"></div>
+    <div class="slide-counter" id="counter">1 / 12</div>
+  </div>
+  <button class="nav-btn primary" id="btnNext" onclick="next()">Siguiente →</button>
+</div>
+
+<script>
+const TOTAL = 12;
+let cur = 1;
+const DARK_SLIDES = new Set([1, 6, 10, 12]);
+
+function goTo(n) {
+  if (n < 1 || n > TOTAL) return;
+  document.getElementById('s' + cur).classList.remove('active');
+  cur = n;
+  document.getElementById('s' + cur).classList.add('active');
+  updateNav();
+}
+function next() { goTo(cur + 1); }
+function prev() { goTo(cur - 1); }
+
+function updateNav() {
+  document.getElementById('btnPrev').disabled = cur === 1;
+  document.getElementById('btnNext').textContent = cur === TOTAL ? 'Inicio ↺' : 'Siguiente →';
+
+  const bar = document.getElementById('navBar');
+  bar.className = 'nav-bar' + (DARK_SLIDES.has(cur) ? ' on-dark' : '');
+
+  // rebuild dots
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot-nav' + (i === cur ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  }
+
+  document.getElementById('counter').textContent = cur + ' / ' + TOTAL;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    cur === TOTAL ? goTo(1) : next();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+});
+
+updateNav();
+</script>
+</body>
+</html>
